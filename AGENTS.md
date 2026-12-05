@@ -17,7 +17,7 @@ exported from `config/index.ts`, over a Postgres database. Reference: https://do
 
 ## Never touch
 
-- `auth/` and the `auth` schema, by hand: sign-in and accounts. Only the migrations Protobase writes change them.
+- `auth/` and the `auth` schema, by hand: sign-in and accounts. Only the migrations Protobase writes change the schema.
 - `.github/workflows/`.
 
 ## Scripts
