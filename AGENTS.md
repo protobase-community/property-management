@@ -9,12 +9,15 @@ exported from `config/index.ts`, over a Postgres database. Reference: https://do
   Never edit or remove a migration that exists: it has already run on the live database.
 - Expand only, where possible: add tables, columns and indexes, and keep what the running app still reads. Rename or
   drop only when asked to, once nothing uses it.
+- A migration Protobase writes on an update, with `protobase migration` or `protobase auth migration`, is committed as
+  written, the `auth` schema's changes and the drops of Protobase's own records included: Protobase owns those objects
+  and orders their changes, and marks with `protobase:breaks-older-code` one the version before cannot restart on.
 - A new table gets `organization_id integer not null references core.organizations (id)`, like the others; everyone
   works in organization 1 (`protobase.config.ts`).
 
 ## Never touch
 
-- `auth/` and the `auth` schema: sign-in and accounts.
+- `auth/` and the `auth` schema, by hand: sign-in and accounts. Only the migrations Protobase writes change them.
 - `.github/workflows/`.
 
 ## Scripts
