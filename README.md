@@ -29,6 +29,9 @@ bun run dev                       # open the address it prints
 bun run test
 ```
 
+A `.env` made before Protobase 0.127 still sets `PROTOBASE_URL=http://localhost:5173`, which makes sign-in refuse the
+address `bun run dev` prints: delete that line, or run `bun run dev --port 5173` once to keep that port.
+
 Set your own `PROTOBASE_SECRET` in `.env` (`openssl rand -base64 32`). `bun run db:down` stops the database.
 
 ## Use it as a template
