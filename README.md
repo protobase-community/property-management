@@ -25,7 +25,7 @@ bun run db:up                     # Postgres 18 in Docker on port 55434; creates
 bun run db:migrate
 bun run db:seed --scale small     # small | medium | large
 bun run protobase users create you@example.com --role admin --generate-password
-bun run dev                       # http://localhost:5173
+bun run dev                       # open the address it prints
 bun run test
 ```
 
@@ -73,7 +73,7 @@ To put your copy online, open the [Protobase Cloud console](https://admin.protob
 `config/<name>/data.ts` and its screens in `config/<name>/ui.ts`, all exported from `config/index.ts`, and
 `protobase dev` and `protobase serve` serve the API and the app from them.
 
-- Tested with Protobase **0.120.0**: the `@protobase/*` packages are `devDependencies` at its caret range, so the app is
+- Tested with Protobase **0.139.0**: the `@protobase/*` packages are `devDependencies` at its caret range, so the app is
   [bundled](https://docs.protobase.net/reference/versioning/): `protobase dev`, `build` and the `db:*` scripts (through
   `protobase run`) use the CLI's own copies, and `protobase types` writes the `.protobase/tsconfig.json` that
   `tsconfig.json` extends. A newer CLI within the range needs no change here. To move past it, set the new range on
@@ -149,7 +149,7 @@ A tenant's IBAN is a [sensitive field](https://docs.protobase.net/reference/data
 
 ## Login
 
-`bun run db:migrate` also creates Better Auth's tables in the `auth` schema of the real estate database (`db/migrations/007_auth.sql`); `bun run dev` (http://localhost:5173) or `serve` then needs `PROTOBASE_SECRET` in `.env`. Create the first admin with `bun run protobase users create you@example.com --role admin --generate-password`. A new user takes the next id of `core.users` (`generateUserId` in `auth/hooks.ts`), which tickets name as their assignee, and gets their row there in organization 1 (`db/migrations/013_auth_users.sql`), without a `role`, since their roles live in the auth schema. See [Login with Better Auth](https://docs.protobase.net/reference/auth/).
+`bun run db:migrate` also creates Better Auth's tables in the `auth` schema of the real estate database (`db/migrations/007_auth.sql`); `bun run dev` or `serve` then needs `PROTOBASE_SECRET` in `.env`. Create the first admin with `bun run protobase users create you@example.com --role admin --generate-password`. A new user takes the next id of `core.users` (`generateUserId` in `auth/hooks.ts`), which tickets name as their assignee, and gets their row there in organization 1 (`db/migrations/013_auth_users.sql`), without a `role`, since their roles live in the auth schema. See [Login with Better Auth](https://docs.protobase.net/reference/auth/).
 
 ## Serve and deploy
 
