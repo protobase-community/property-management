@@ -20,12 +20,13 @@ describe('the app', () => {
 
   it('passes the startup checks with its own auth', async () => {
     const auth = await loadProjectAuth(process.cwd())
-    const { resources, views, pages, userMenu, bottomBars, subscriptions } = configExports(config)
+    const { resources, views, pages, dialogs, userMenu, bottomBars, subscriptions } = configExports(config)
     expect(() =>
       createAdmin({
         resources,
         views,
         pages,
+        dialogs,
         ...(userMenu && { userMenu }),
         bottomBars,
         subscriptions,
