@@ -21,9 +21,8 @@ export const arrearsView = view<typeof arrears>('arrears')
       icon: 'mail',
       steps: [
         { dialog: 'remind' },
-        {
-          go: 'mailto:{{primary_tenant_email}}?subject=Rent%20outstanding%20on%20lease%20{{lease_number}}&body={{balance}}%20{{currency}}%20is%20outstanding%2C%20the%20oldest%20since%20{{oldest_due_on}}.%0A%0A{{@form.note}}',
-        },
+        { call: 'reminder-mail', name: 'mail', body: { lease_id: '{{lease_id}}', note: '{{@form.note}}' } },
+        { go: 'mailto:{{@data.mail.email}}?subject={{@data.mail.subject}}&body={{@data.mail.body}}' },
       ],
     }),
   ])

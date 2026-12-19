@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { loadProjectAuth } from '@protobase/cli/auth'
 import { configExports, createAdmin } from '@protobase/server'
+import reminderMail from '../functions/reminder-mail'
 import * as config from './index'
 import { roles } from './roles'
 
@@ -30,6 +31,7 @@ describe('the app', () => {
         ...(userMenu && { userMenu }),
         bottomBars,
         subscriptions,
+        functions: { 'reminder-mail': reminderMail },
         db: {} as never,
         authenticate: () => { throw new Error('No requests in this test') },
         auth,
