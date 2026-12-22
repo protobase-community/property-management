@@ -73,7 +73,7 @@ To put your copy online, open the [Protobase Cloud console](https://admin.protob
 `config/<name>/data.ts` and its screens in `config/<name>/ui.ts`, all exported from `config/index.ts`, and
 `protobase dev` and `protobase serve` serve the API and the app from them.
 
-- Tested with Protobase **0.139.0**: the `@protobase/*` packages are `devDependencies` at its caret range, so the app is
+- Tested with Protobase **0.158.0**: the `@protobase/*` packages are `devDependencies` at its caret range, so the app is
   [bundled](https://docs.protobase.net/reference/versioning/): `protobase dev`, `build` and the `db:*` scripts (through
   `protobase run`) use the CLI's own copies, and `protobase types` writes the `.protobase/tsconfig.json` that
   `tsconfig.json` extends. A newer CLI within the range needs no change here. To move past it, set the new range on
@@ -130,7 +130,7 @@ Seed consistency: no overlapping leases, payments never exceed their charge, eve
 
 ## Layout
 
-- `db/migrations/NNN_name.sql`: plain SQL, applied in order and recorded in `public.schema_migrations` by `db/migrate.ts`. The database itself comes from its host: `bun run db:up` here.
+- `db/migrations/NNN_name.sql`: plain SQL, applied in order by `protobase migrate` (`bun run db:migrate`), with the sign-in tables' steps that `protobase.snapshot.json` records. The database itself comes from its host: `bun run db:up` here.
 - `seed/`: `world.ts` allocates ids per organization, `builders/` rebuild a property, unit, lease, rent ledger or ticket from its ordinal alone, `steps/` stream one module each. `base.ts` is the base seed.
 - `AGENTS.md`: the rules for the assistant that changes an app made from this example, which is also the real estate preset ([`packages/presets`](https://github.com/PrototeamHQ/protobase/tree/main/packages/presets); the preset leaves this README out).
 - `config/`: one folder per table (`data.ts`, `ui.ts`), the roles, and the overview page (occupancy, arrears, open tickets).
@@ -149,7 +149,7 @@ A tenant's IBAN is a [sensitive field](https://docs.protobase.net/reference/data
 
 ## Login
 
-`bun run db:migrate` also creates Better Auth's tables in the `auth` schema of the real estate database (`db/migrations/007_auth.sql`); `bun run dev` or `serve` then needs `PROTOBASE_SECRET` in `.env`. Create the first admin with `bun run protobase users create you@example.com --role admin --generate-password`. A new user takes the next id of `core.users` (`generateUserId` in `auth/hooks.ts`), which tickets name as their assignee, and gets their row there in organization 1 (`db/migrations/013_auth_users.sql`), without a `role`, since their roles live in the auth schema. See [Login with Better Auth](https://docs.protobase.net/reference/auth/).
+`bun run db:migrate` also creates Better Auth's tables in the `auth` schema of the real estate database, from `db/migrations/007_auth.sql` and the later files and steps Protobase wrote; `bun run dev` or `serve` then needs `PROTOBASE_SECRET` in `.env`. Create the first admin with `bun run protobase users create you@example.com --role admin --generate-password`. A new user takes the next id of `core.users` (`generateUserId` in `auth/hooks.ts`), which tickets name as their assignee, and gets their row there in organization 1 (`db/migrations/013_auth_users.sql`), without a `role`, since their roles live in the auth schema. See [Login with Better Auth](https://docs.protobase.net/reference/auth/).
 
 ## Serve and deploy
 
