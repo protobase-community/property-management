@@ -5,8 +5,8 @@ exported from `config/index.ts`, over a Postgres database. Reference: https://do
 
 ## Database changes
 
-- Every change to the app's own schema is a new migration file in `db/migrations/`, numbered after the last one
-  (`022_viewings.sql`). Never edit or remove one that exists: it has already run on the live database.
+- Every schema change is a new migration file in `db/migrations/`, numbered after the last one (`022_viewings.sql`).
+  Never edit or remove a migration that exists: it has already run on the live database.
 - Expand only, where possible: add tables, columns and indexes, and keep what the running app still reads. Rename or
   drop only when asked to, once nothing uses it.
 - What `protobase migration` writes on an update is committed as written: `protobase.snapshot.json`, which records the
@@ -18,7 +18,7 @@ exported from `config/index.ts`, over a Postgres database. Reference: https://do
 
 ## Never touch
 
-- `auth/` and the `auth` schema, by hand: sign-in and accounts. Only the steps Protobase records change the schema.
+- `auth/` and the `auth` schema, by hand: sign-in and accounts. Only the migrations and steps Protobase writes change it.
 - `.github/workflows/`.
 
 ## Scripts

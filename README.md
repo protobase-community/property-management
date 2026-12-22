@@ -149,7 +149,7 @@ A tenant's IBAN is a [sensitive field](https://docs.protobase.net/reference/data
 
 ## Login
 
-`bun run db:migrate` also creates Better Auth's tables in the `auth` schema of the real estate database, from the steps `protobase.snapshot.json` records; `bun run dev` or `serve` then needs `PROTOBASE_SECRET` in `.env`. Create the first admin with `bun run protobase users create you@example.com --role admin --generate-password`. A new user takes the next id of `core.users` (`generateUserId` in `auth/hooks.ts`), which tickets name as their assignee, and gets their row there in organization 1 (`db/migrations/013_auth_users.sql`), without a `role`, since their roles live in the auth schema. See [Login with Better Auth](https://docs.protobase.net/reference/auth/).
+`bun run db:migrate` also creates Better Auth's tables in the `auth` schema of the real estate database, from `db/migrations/007_auth.sql` and the later files and steps Protobase wrote; `bun run dev` or `serve` then needs `PROTOBASE_SECRET` in `.env`. Create the first admin with `bun run protobase users create you@example.com --role admin --generate-password`. A new user takes the next id of `core.users` (`generateUserId` in `auth/hooks.ts`), which tickets name as their assignee, and gets their row there in organization 1 (`db/migrations/013_auth_users.sql`), without a `role`, since their roles live in the auth schema. See [Login with Better Auth](https://docs.protobase.net/reference/auth/).
 
 ## Serve and deploy
 
