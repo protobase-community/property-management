@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { loadProjectAuth } from '@protobase/cli/auth'
-import { configExports, createAdmin } from '@protobase/server'
+import { createAdmin } from '@protobase/server'
+import { configExports } from '@protobase/server/config-exports'
 import reminderMail from '../functions/reminder-mail'
 import * as config from './index'
 import { roles } from './roles'
@@ -22,8 +23,8 @@ describe('the app', () => {
   it('passes the startup checks with its own auth', async () => {
     const auth = await loadProjectAuth(process.cwd())
     const { resources, views, pages, dialogs, userMenu, bottomBars, subscriptions } = configExports(config)
-    expect(() =>
-      createAdmin({
+    expect(
+      await createAdmin({
         resources,
         views,
         pages,
@@ -37,6 +38,6 @@ describe('the app', () => {
         auth,
         options: { roles },
       }),
-    ).not.toThrow()
+    ).toBeDefined()
   }, 60_000)
 })
